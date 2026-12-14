@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Báo Cáo Tin Mới Teams — Tripm</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --soft: #f8fafc;
+      --border: #dbe3ee;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #1d4ed8;
+      --personal: #b91c1c;
+      --personal-bg: #fef2f2;
+      --all: #0369a1;
+      --all-bg: #f0f9ff;
+      --ok: #059669;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--bg);
+      padding: 20px 26px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #0f294a, #1d4ed8);
+      color: #fff;
+      padding: 18px 22px;
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header h1 { margin: 0; font-size: 19px; }
+    .header small { opacity: 0.88; font-size: 12.5px; }
+
+    .config-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .config-bar input {
+      flex: 1;
+      min-width: 280px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-print { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .btn-del { color: var(--personal); border-color: #fecaca; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .file-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+    }
+
+    .file-card strong { display: block; font-size: 13.5px; color: var(--primary); margin-bottom: 4px; }
+    .file-card div { color: var(--muted); line-height: 1.45; }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tab-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+    th { background: var(--soft); }
+
+    .badge-personal {
+      display: inline-block;
+      background: var(--personal-bg);
+      color: var(--personal);
+      border: 1px solid #fecaca;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-all {
+      display: inline-block;
+      background: var(--all-bg);
+      color: var(--all);
+      border: 1px solid #bae6fd;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .msg-body { white-space: pre-line; line-height: 1.55; word-break: break-word; }
+    .empty { text-align: center; padding: 28px; color: var(--muted); }
+
+    @media print {
+      .config-bar, .tabs, .btn { display: none !important; }
+      body { background: #fff; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>Báo Cáo Tin Mới Teams (Đối Chiếu File Mới Nhất vs File Cũ)</h1>
+        <small id="scanMeta">Tự động quét mỗi khi mở trang • Lọc tag: Pham Minh Tri, tripm, tripm@vnvc.vn &amp; @all</small>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button id="refreshBtn" class="btn" type="button">Quét lại ngay</button>
+        <button id="printBtn" class="btn btn-print" type="button">Xuất / In PDF</button>
+      </div>
+    </div>
+
+    <div class="config-bar">
+      <strong style="font-size:12.5px;">URL Apps Script:</strong>
+      <input id="apiInput" type="text" placeholder="Dán liên kết Web App https://script.google.com/macros/s/.../exec" />
+      <button id="saveBtn" class="btn btn-primary" type="button">Lưu</button>
+      <button id="delBtn" class="btn btn-del" type="button">Xóa</button>
+      <span id="statusText" style="font-size:12px;color:var(--muted);">Sẵn sàng</span>
+    </div>
+
+    <div id="filesGrid" class="grid-3"></div>
+
+    <div class="tabs">
+      <div class="tab-group">
+        <button class="tab active" data-filter="ALL" type="button">Tất cả tin mới lọc được (<span id="cntAll">0</span>)</button>
+        <button class="tab" data-filter="PERSONAL" type="button">Tag cá nhân: Tripm (<span id="cntPersonal">0</span>)</button>
+        <button class="tab" data-filter="TAG_ALL" type="button">Tag @all / @mọi người (<span id="cntTagAll">0</span>)</button>
+      </div>
+      <input id="searchBox" type="text" placeholder="Tìm nhanh trong nội dung..." style="padding:7px 10px;border:1px solid var(--border);border-radius:6px;min-width:240px;" />
+    </div>
+
+    <div class="panel">
+      <div id="reportArea" class="empty">Đang khởi tạo...</div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "tripm_teams_diff_api_v1";
+    const apiInput = document.getElementById("apiInput");
+    const statusText = document.getElementById("statusText");
+    const scanMeta = document.getElementById("scanMeta");
+    const filesGrid = document.getElementById("filesGrid");
+    const reportArea = document.getElementById("reportArea");
+    const searchBox = document.getElementById("searchBox");
+
+    let state = { items: [], filter: "ALL", search: "" };
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function loadSavedUrl() {
+      try { return localStorage.getItem(STORAGE_KEY) || ""; } catch (_) { return ""; }
+    }
+
+    function saveUrl(u) {
+      try { localStorage.setItem(STORAGE_KEY, u); } catch (_) {}
+    }
+
+    document.getElementById("saveBtn").onclick = () => {
+      const u = apiInput.value.trim();
+      if (!u) return;
+      saveUrl(u);
+      statusText.textContent = "Đã lưu liên kết.";
+      scanDrive();
+    };
+
+    document.getElementById("delBtn").onclick = () => {
+      apiInput.value = "";
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      statusText.textContent = "Đã xóa liên kết.";
+    };
+
+    document.getElementById("refreshBtn").onclick = scanDrive;
+    document.getElementById("printBtn").onclick = () => window.print();
+    searchBox.oninput = () => { state.search = searchBox.value.toLowerCase().trim(); renderTable(); };
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.filter = btn.getAttribute("data-filter");
+        renderTable();
+      };
+    });
+
+    async function scanDrive() {
+      const url = apiInput.value.trim() || loadSavedUrl();
+      if (!url) {
+        statusText.textContent = "Chưa có URL Apps Script.";
+        reportArea.innerHTML = '<div class="empty">Hãy dán URL Google Apps Script và bấm <b>Lưu</b> để quét tự động.</div>';
+        return;
+      }
+
+      statusText.textContent = "Đang đối chiếu file mới nhất với các file cũ...";
+      reportArea.innerHTML = '<div class="empty">Đang quét 3 nhóm trên Google Drive...</div>';
+
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        const data = await res.json();
+        if (data.status !== "success") throw new Error(data.message || "Lỗi Apps Script");
+
+        scanMeta.textContent = "Quét lúc: " + data.scannedAt + " • Chỉ hiển thị phần MỚI THÊM SO VỚI FILE CŨ";
+        statusText.textContent = "Hoàn tất (" + (data.items || []).length + " tin phù hợp).";
+
+        filesGrid.innerHTML = (data.files || []).map(f => `
+          <div class="file-card">
+            <strong>${esc(f.groupLabel)}</strong>
+            <div>File mới nhất: <b>${esc(f.latestFile)}</b></div>
+            <div>Đối chiếu với: ${esc(f.olderFile)}</div>
+            <div>Tổng dòng: ${f.totalInLatest} • <b>Mới thêm: +${f.newRowsAdded} dòng</b></div>
+          </div>
+        `).join("");
+
+        state.items = data.items || [];
+        document.getElementById("cntAll").textContent = state.items.length;
+        document.getElementById("cntPersonal").textContent = state.items.filter(x => x.isPersonal).length;
+        document.getElementById("cntTagAll").textContent = state.items.filter(x => x.isAll).length;
+        renderTable();
+      } catch (err) {
+        statusText.textContent = "Lỗi: " + err.message;
+        reportArea.innerHTML = '<div class="empty" style="color:#b91c1c;">Lỗi kết nối: ' + esc(err.message) + '</div>';
+      }
+    }
+
+    function renderTable() {
+      const list = state.items.filter(it => {
+        if (state.filter === "PERSONAL" && !it.isPersonal) return false;
+        if (state.filter === "TAG_ALL" && !it.isAll) return false;
+        if (state.search) {
+          const hay = (it.groupLabel + " " + it.sender + " " + it.content).toLowerCase();
+          if (!hay.includes(state.search)) return false;
+        }
+        return true;
+      });
+
+      if (!list.length) {
+        reportArea.innerHTML = '<div class="empty">Sáng nay chưa có tin nhắn mới nào thuộc diện tag @all hoặc tag Pham Minh Tri / tripm.</div>';
+        return;
+      }
+
+      reportArea.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th style="width:140px;">Thời gian</th>
+              <th style="width:145px;">Nhóm</th>
+              <th style="width:170px;">Người gửi</th>
+              <th style="width:155px;">Loại Tag</th>
+              <th>Nội dung mới cập nhật</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list.map(it => `
+              <tr>
+                <td>${esc(it.time)}</td>
+                <td><b>${esc(it.groupLabel)}</b></td>
+                <td>${esc(it.sender)}</td>
+                <td>
+                  ${it.isPersonal ? '<div class="badge-personal">Tag Cá Nhân (Tripm)</div>' : ''}
+                  ${it.isAll ? '<div class="badge-all" style="margin-top:4px;">Tag @all / Mọi người</div>' : ''}
+                  <div style="font-size:11px;color:var(--muted);margin-top:4px;">Khớp: ${esc((it.matchedKeywords || []).join(", "))}</div>
+                </td>
+                <td><div class="msg-body">${esc(it.content)}</div></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    // Tự động chạy ngay mỗi sáng khi mở trang
+    window.addEventListener("DOMContentLoaded", () => {
+      const saved = loadSavedUrl();
+      if (saved) {
+        apiInput.value = saved;
+        scanDrive();
+      }
+    });
+  </script>
+</body>
+</html>
