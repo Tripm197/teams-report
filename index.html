@@ -3,223 +3,543 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Báo Cáo Tin Mới Teams — Tripm</title>
+  <title>Teams Digest — Báo Cáo Tin Mới</title>
   <style>
     :root {
-      --bg: #f4f7fb;
+      --bg: #f6f8fb;
       --surface: #ffffff;
-      --soft: #f8fafc;
-      --border: #dbe3ee;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
       --text: #0f172a;
       --muted: #64748b;
-      --primary: #1d4ed8;
-      --personal: #b91c1c;
-      --personal-bg: #fef2f2;
-      --all: #0369a1;
-      --all-bg: #f0f9ff;
-      --ok: #059669;
+      --blue: #2563eb;
+      --cyan: #0891b2;
+      --green: #059669;
+      --amber: #d97706;
+      --orange: #ea580c;
+      --red: #dc2626;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.04);
+      --radius: 12px;
     }
 
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: "Segoe UI", Arial, sans-serif;
+      font-family: "Inter", "Segoe UI", Arial, sans-serif;
       font-size: 14px;
       color: var(--text);
       background: var(--bg);
-      padding: 20px 26px;
+      line-height: 1.5;
     }
 
-    .container {
-      max-width: 1280px;
+    .page {
+      max-width: 1380px;
       margin: 0 auto;
+      padding: 20px 24px 36px;
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
 
-    .header {
-      background: linear-gradient(135deg, #0f294a, #1d4ed8);
-      color: #fff;
-      padding: 18px 22px;
-      border-radius: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .header h1 { margin: 0; font-size: 19px; }
-    .header small { opacity: 0.88; font-size: 12.5px; }
-
-    .config-bar {
+    /* Top Header */
+    .hero {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 16px;
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
       align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
     }
 
-    .config-bar input {
-      flex: 1;
-      min-width: 280px;
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 13px;
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan), var(--green), var(--orange));
+    }
+
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #eff6ff, #ecfeff);
+      border: 1px solid #bae6fd;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: var(--blue);
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-sub {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
 
     .btn {
-      padding: 8px 14px;
-      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface);
+      color: var(--text);
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.14s ease;
     }
-    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .btn-print { background: var(--ok); border-color: var(--ok); color: #fff; }
-    .btn-del { color: var(--personal); border-color: #fecaca; }
 
-    .grid-3 {
+    .btn:hover { background: var(--surface-soft); border-color: #cbd5e1; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #1d4ed8; border-color: #1d4ed8; }
+
+    .btn-success {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+    .btn-success:hover { background: #047857; border-color: #047857; }
+
+    .btn-ghost-danger {
+      color: var(--red);
+      border-color: #fecaca;
+      background: #fff;
+    }
+    .btn-ghost-danger:hover { background: #fef2f2; }
+
+    /* Collapsible Top Config Bar */
+    .config-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .config-panel.collapsed .config-body { display: none; }
+
+    .config-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .config-body {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .config-body input {
+      flex: 1;
+      min-width: 280px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text);
+      background: var(--surface-soft);
+    }
+
+    .config-body input:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(220px, 1fr));
+      grid-template-columns: repeat(4, minmax(180px, 1fr));
       gap: 12px;
     }
 
-    .file-card {
+    .kpi-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 12px 14px;
-      font-size: 12.5px;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      border-left: 4px solid var(--blue);
     }
 
-    .file-card strong { display: block; font-size: 13.5px; color: var(--primary); margin-bottom: 4px; }
-    .file-card div { color: var(--muted); line-height: 1.45; }
+    .kpi-card.cyan { border-left-color: var(--cyan); }
+    .kpi-card.amber { border-left-color: var(--amber); }
+    .kpi-card.green { border-left-color: var(--green); }
+
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 24px; font-weight: 700; margin-top: 4px; color: var(--text); }
+    .kpi-note { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    /* Group Selector Cards */
+    .groups-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .group-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .group-card:hover {
+      border-color: #93c5fd;
+      transform: translateY(-1px);
+    }
+
+    .group-card.active {
+      border-color: var(--blue);
+      background: #eff6ff;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+    }
+
+    .group-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .pill-new {
+      background: #dcfce7;
+      color: #166534;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .group-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    /* Filter & Tabs Bar */
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
 
     .tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      align-items: center;
-      justify-content: space-between;
     }
 
-    .tab-group { display: flex; flex-wrap: wrap; gap: 8px; }
     .tab {
-      padding: 8px 14px;
-      border-radius: 999px;
+      padding: 7px 13px;
+      border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
-      font-size: 13px;
+      transition: all 0.14s ease;
     }
+
+    .tab:hover { background: #eef2f6; }
     .tab.active {
-      background: var(--primary);
-      border-color: var(--primary);
+      background: var(--blue);
+      border-color: var(--blue);
       color: #fff;
     }
 
-    .panel {
-      background: var(--surface);
+    .search-input {
+      min-width: 260px;
+      padding: 8px 12px;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      background: var(--surface-soft);
     }
 
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
-    th { background: var(--soft); }
+    .search-input:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--blue);
+    }
 
-    .badge-personal {
+    /* Data Table */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .table-top {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th {
+      background: #f8fafc;
+      color: #334155;
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #fafcff; }
+
+    .badge {
       display: inline-block;
-      background: var(--personal-bg);
-      color: var(--personal);
-      border: 1px solid #fecaca;
-      padding: 2px 8px;
-      border-radius: 5px;
+      padding: 3px 8px;
+      border-radius: 6px;
       font-size: 11px;
       font-weight: 700;
+    }
+
+    .badge-personal {
+      background: #fef2f2;
+      color: var(--red);
+      border: 1px solid #fecaca;
     }
 
     .badge-all {
-      display: inline-block;
-      background: var(--all-bg);
-      color: var(--all);
-      border: 1px solid #bae6fd;
-      padding: 2px 8px;
-      border-radius: 5px;
-      font-size: 11px;
-      font-weight: 700;
+      background: #ecfeff;
+      color: var(--cyan);
+      border: 1px solid #a5f3fc;
     }
 
-    .msg-body { white-space: pre-line; line-height: 1.55; word-break: break-word; }
-    .empty { text-align: center; padding: 28px; color: var(--muted); }
+    .badge-new {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+    }
+
+    .matched-list {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .msg-content {
+      white-space: pre-line;
+      line-height: 1.55;
+      word-break: break-word;
+      color: var(--text);
+    }
+
+    .empty-box {
+      padding: 42px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .groups-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .kpi-grid, .groups-grid { grid-template-columns: 1fr; }
+      .page { padding: 12px; }
+    }
 
     @media print {
-      .config-bar, .tabs, .btn { display: none !important; }
-      body { background: #fff; padding: 0; }
+      .config-panel, .filter-bar, .hero-actions { display: none !important; }
+      body { background: #fff; }
+      .page { padding: 0; max-width: none; }
+      .card, .hero, .kpi-card, .group-card, .table-card { box-shadow: none !important; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <div>
-        <h1>Báo Cáo Tin Mới Teams (File Tổng Hợp Tích Lũy)</h1>
-        <small id="scanMeta">Tự động đối chiếu file mới nhất với file tổng hợp • Lọc tag: Pham Minh Tri, tripm, tripm@vnvc.vn &amp; @all</small>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-left">
+        <div class="logo-mark">TM</div>
+        <div>
+          <h1>Báo Cáo Tin Mới Microsoft Teams</h1>
+          <p id="scanMeta" class="hero-sub">Đối chiếu file xuất mới nhất với file tổng hợp • Lọc tag Pham Minh Tri, tripm, tripm@vnvc.vn &amp; @all</p>
+        </div>
       </div>
-      <div style="display:flex;gap:8px;">
-        <button id="refreshBtn" class="btn" type="button">Quét lại ngay</button>
-        <button id="printBtn" class="btn btn-print" type="button">Xuất / In PDF</button>
+      <div class="hero-actions">
+        <button id="toggleConfigBtn" class="btn" type="button">Thiết lập liên kết</button>
+        <button id="refreshBtn" class="btn btn-primary" type="button">Quét lại ngay</button>
+        <button id="printBtn" class="btn btn-success" type="button">Xuất / In PDF</button>
       </div>
-    </div>
+    </header>
 
-    <div class="config-bar">
-      <strong style="font-size:12.5px;">URL Apps Script:</strong>
-      <input id="apiInput" type="text" placeholder="Dán liên kết Web App https://script.google.com/macros/s/.../exec" />
-      <button id="saveBtn" class="btn btn-primary" type="button">Lưu</button>
-      <button id="delBtn" class="btn btn-del" type="button">Xóa</button>
-      <span id="statusText" style="font-size:12px;color:var(--muted);">Sẵn sàng</span>
-    </div>
-
-    <div id="filesGrid" class="grid-3"></div>
-
-    <div class="tabs">
-      <div class="tab-group">
-        <button class="tab active" data-filter="MATCHED" type="button">Tin tag mục tiêu (<span id="cntMatched">0</span>)</button>
-        <button class="tab" data-filter="PERSONAL" type="button">Tag cá nhân: Tripm (<span id="cntPersonal">0</span>)</button>
-        <button class="tab" data-filter="TAG_ALL" type="button">Tag @all / @mọi người (<span id="cntTagAll">0</span>)</button>
-        <button class="tab" data-filter="ALL_NEW" type="button">Tất cả tin mới thêm vào (<span id="cntAllNew">0</span>)</button>
+    <section id="configPanel" class="config-panel">
+      <div class="config-head">
+        <span><strong>Kết nối dữ liệu</strong> — Dán URL Web App Google Apps Script (<code>/exec</code>) để tự động quét mỗi lần mở trang</span>
+        <span id="statusText">Sẵn sàng</span>
       </div>
-      <input id="searchBox" type="text" placeholder="Tìm nhanh trong nội dung..." style="padding:7px 10px;border:1px solid var(--border);border-radius:6px;min-width:240px;" />
-    </div>
+      <div class="config-body">
+        <input id="apiInput" type="text" placeholder="https://script.google.com/macros/s/.../exec" />
+        <button id="saveBtn" class="btn btn-primary" type="button">Lưu</button>
+        <button id="delBtn" class="btn btn-ghost-danger" type="button">Xóa</button>
+      </div>
+    </section>
 
-    <div class="panel">
-      <div id="reportArea" class="empty">Đang khởi tạo...</div>
-    </div>
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Tin mới khớp Tag mục tiêu</div>
+        <div id="kpiMatched" class="kpi-val">0</div>
+        <div class="kpi-note">Cá nhân Tripm &amp; @all</div>
+      </div>
+      <div class="kpi-card amber">
+        <div class="kpi-label">Tag cá nhân (Tripm)</div>
+        <div id="kpiPersonal" class="kpi-val">0</div>
+        <div class="kpi-note">Pham Minh Tri • tripm • tripm@vnvc.vn</div>
+      </div>
+      <div class="kpi-card cyan">
+        <div class="kpi-label">Tag @all / Mọi người</div>
+        <div id="kpiAll" class="kpi-val">0</div>
+        <div class="kpi-note">Thông báo gửi toàn nhóm</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">Tổng tin mới thêm vào Master</div>
+        <div id="kpiNewTotal" class="kpi-val">0</div>
+        <div class="kpi-note">Cộng dồn trên cả 4 nhóm</div>
+      </div>
+    </section>
+
+    <section id="groupsGrid" class="groups-grid"></section>
+
+    <section class="filter-bar">
+      <div class="tabs">
+        <button class="tab active" data-filter="MATCHED" type="button">Tin khớp tag (<span id="cntMatched">0</span>)</button>
+        <button class="tab" data-filter="PERSONAL" type="button">Tag cá nhân (<span id="cntPersonal">0</span>)</button>
+        <button class="tab" data-filter="TAG_ALL" type="button">Tag @all (<span id="cntTagAll">0</span>)</button>
+        <button class="tab" data-filter="ALL_NEW" type="button">Tất cả tin mới (<span id="cntAllNew">0</span>)</button>
+      </div>
+      <input id="searchBox" class="search-input" type="text" placeholder="Tìm nhanh người gửi, nhóm, nội dung..." />
+    </section>
+
+    <section class="table-card">
+      <div class="table-top">
+        <strong id="tableHeading">Danh sách tin mới</strong>
+        <span id="tableCountText">0 bản ghi</span>
+      </div>
+      <div id="reportArea" class="empty-box">Đang khởi tạo dữ liệu...</div>
+    </section>
   </div>
 
   <script>
     const STORAGE_KEY = "tripm_teams_diff_api_v1";
     const apiInput = document.getElementById("apiInput");
+    const configPanel = document.getElementById("configPanel");
     const statusText = document.getElementById("statusText");
     const scanMeta = document.getElementById("scanMeta");
-    const filesGrid = document.getElementById("filesGrid");
+    const groupsGrid = document.getElementById("groupsGrid");
     const reportArea = document.getElementById("reportArea");
     const searchBox = document.getElementById("searchBox");
 
-    let state = { matched: [], allNew: [], filter: "MATCHED", search: "" };
+    let state = {
+      files: [],
+      matched: [],
+      allNew: [],
+      groupFilter: "ALL",
+      tagFilter: "MATCHED",
+      search: ""
+    };
 
     function esc(s) {
-      return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+      return String(s || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
     }
 
     function loadSavedUrl() {
@@ -229,6 +549,10 @@
     function saveUrl(u) {
       try { localStorage.setItem(STORAGE_KEY, u); } catch (_) {}
     }
+
+    document.getElementById("toggleConfigBtn").onclick = () => {
+      configPanel.classList.toggle("collapsed");
+    };
 
     document.getElementById("saveBtn").onclick = () => {
       const u = apiInput.value.trim();
@@ -252,60 +576,116 @@
       btn.onclick = () => {
         document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        state.filter = btn.getAttribute("data-filter");
+        state.tagFilter = btn.getAttribute("data-filter");
         renderTable();
       };
     });
 
+    function renderGroupsGrid() {
+      const totalAdded = (state.files || []).reduce((acc, f) => acc + (Number(f.newRowsAdded) || 0), 0);
+
+      const cards = [
+        `<div class="group-card ${state.groupFilter === "ALL" ? "active" : ""}" data-group="ALL">
+          <div class="group-title">
+            <span>Tất cả nhóm</span>
+            <span class="pill-new">+${totalAdded} mới</span>
+          </div>
+          <div class="group-meta">Xem gộp toàn bộ 4 nguồn xuất</div>
+          <div class="group-meta">Đồng bộ qua file <b>MASTER_*.json</b></div>
+        </div>`
+      ];
+
+      (state.files || []).forEach(f => {
+        const active = state.groupFilter === f.groupKey ? "active" : "";
+        cards.push(`
+          <div class="group-card ${active}" data-group="${esc(f.groupKey)}">
+            <div class="group-title">
+              <span>${esc(f.groupLabel)}</span>
+              <span class="pill-new">+${esc(f.newRowsAdded)} mới</span>
+            </div>
+            <div class="group-meta">Mới nhất: <b>${esc(f.latestFile)}</b></div>
+            <div class="group-meta">Master: ${esc(f.totalInMaster)} dòng • ${esc(f.mode)}</div>
+          </div>
+        `);
+      });
+
+      groupsGrid.innerHTML = cards.join("");
+      groupsGrid.querySelectorAll(".group-card").forEach(card => {
+        card.onclick = () => {
+          state.groupFilter = card.getAttribute("data-group") || "ALL";
+          renderGroupsGrid();
+          renderTable();
+        };
+      });
+    }
+
+    function updateCounters() {
+      const matchedCount = state.matched.length;
+      const personalCount = state.matched.filter(x => x.isPersonal).length;
+      const tagAllCount = state.matched.filter(x => x.isAll).length;
+      const allNewCount = state.allNew.length;
+
+      document.getElementById("kpiMatched").textContent = matchedCount;
+      document.getElementById("kpiPersonal").textContent = personalCount;
+      document.getElementById("kpiAll").textContent = tagAllCount;
+      document.getElementById("kpiNewTotal").textContent = allNewCount;
+
+      document.getElementById("cntMatched").textContent = matchedCount;
+      document.getElementById("cntPersonal").textContent = personalCount;
+      document.getElementById("cntTagAll").textContent = tagAllCount;
+      document.getElementById("cntAllNew").textContent = allNewCount;
+    }
+
     async function scanDrive() {
       const url = apiInput.value.trim() || loadSavedUrl();
       if (!url) {
+        configPanel.classList.remove("collapsed");
         statusText.textContent = "Chưa có URL Apps Script.";
-        reportArea.innerHTML = '<div class="empty">Hãy dán URL Google Apps Script và bấm <b>Lưu</b> để quét tự động.</div>';
+        reportArea.innerHTML = 'Hãy dán URL Web App Google Apps Script (<code>/exec</code>) vào ô phía trên và bấm <b>Lưu</b> để quét tự động.';
         return;
       }
 
-      statusText.textContent = "Đang đối chiếu file mới nhất với file tổng hợp...";
-      reportArea.innerHTML = '<div class="empty">Đang quét 3 nhóm trên Google Drive...</div>';
+      statusText.textContent = "Đang quét & đối chiếu file mới nhất với file Master...";
+      reportArea.innerHTML = 'Đang quét dữ liệu từ Google Drive...';
 
       try {
         const res = await fetch(url, { cache: "no-store" });
         const data = await res.json();
         if (data.status !== "success") throw new Error(data.message || "Lỗi Apps Script");
 
-        scanMeta.textContent = "Quét lúc: " + data.scannedAt + " • Đồng bộ qua file tổng hợp trên Drive";
-        statusText.textContent = "Hoàn tất (" + (data.items || []).length + " tin tag mục tiêu / " + (data.allNewItems || []).length + " tin mới).";
+        scanMeta.textContent = "Cập nhật lúc: " + data.scannedAt + " • Tự động đối chiếu với file tổng hợp trên Google Drive";
+        statusText.textContent = "Hoàn tất (" + (data.items || []).length + " tin khớp tag / " + (data.allNewItems || []).length + " tin mới).";
 
-        filesGrid.innerHTML = (data.files || []).map(f => `
-          <div class="file-card">
-            <strong>${esc(f.groupLabel)}</strong>
-            <div>File mới nhất: <b>${esc(f.latestFile)}</b></div>
-            <div>File tổng hợp: <b>${esc(f.masterFile)}</b> (${esc(f.mode)})</div>
-            <div>Tổng dòng tổng hợp: ${f.totalInMaster} • <b>Mới add thêm: +${f.newRowsAdded} dòng</b></div>
-          </div>
-        `).join("");
-
+        state.files = data.files || [];
         state.matched = data.items || [];
         state.allNew = data.allNewItems || [];
 
-        document.getElementById("cntMatched").textContent = state.matched.length;
-        document.getElementById("cntPersonal").textContent = state.matched.filter(x => x.isPersonal).length;
-        document.getElementById("cntTagAll").textContent = state.matched.filter(x => x.isAll).length;
-        document.getElementById("cntAllNew").textContent = state.allNew.length;
+        renderGroupsGrid();
+        updateCounters();
         renderTable();
       } catch (err) {
-        statusText.textContent = "Lỗi: " + err.message;
-        reportArea.innerHTML = '<div class="empty" style="color:#b91c1c;">Lỗi kết nối: ' + esc(err.message) + '</div>';
+        statusText.textContent = "Lỗi kết nối";
+        reportArea.innerHTML = '<div style="color:#dc2626;">Không thể tải dữ liệu: ' + esc(err.message) + '</div>';
       }
     }
 
     function renderTable() {
       let baseList = state.matched;
-      if (state.filter === "PERSONAL") baseList = state.matched.filter(x => x.isPersonal);
-      else if (state.filter === "TAG_ALL") baseList = state.matched.filter(x => x.isAll);
-      else if (state.filter === "ALL_NEW") baseList = state.allNew;
+      let heading = "Danh sách tin mới khớp tag mục tiêu";
+
+      if (state.tagFilter === "PERSONAL") {
+        baseList = state.matched.filter(x => x.isPersonal);
+        heading = "Danh sách tin mới Tag cá nhân (Pham Minh Tri / tripm / tripm@vnvc.vn)";
+      } else if (state.tagFilter === "TAG_ALL") {
+        baseList = state.matched.filter(x => x.isAll);
+        heading = "Danh sách tin mới Tag @all / Mọi người";
+      } else if (state.tagFilter === "ALL_NEW") {
+        baseList = state.allNew;
+        heading = "Tất cả tin mới vừa được thêm vào file tổng hợp";
+      }
 
       const list = baseList.filter(it => {
+        if (state.groupFilter !== "ALL" && it.groupKey !== state.groupFilter) return false;
         if (state.search) {
           const hay = (it.groupLabel + " " + it.sender + " " + it.content).toLowerCase();
           if (!hay.includes(state.search)) return false;
@@ -313,46 +693,62 @@
         return true;
       });
 
+      document.getElementById("tableHeading").textContent = heading;
+      document.getElementById("tableCountText").textContent = list.length + " bản ghi";
+
       if (!list.length) {
-        reportArea.innerHTML = '<div class="empty">Không có bản ghi nào trong tab này ở đợt cập nhật hiện tại.</div>';
+        reportArea.innerHTML = 'Không có bản ghi nào khớp với bộ lọc hiện tại.';
         return;
       }
 
       reportArea.innerHTML = `
-        <table>
-          <thead>
-            <tr>
-              <th style="width:140px;">Thời gian</th>
-              <th style="width:145px;">Nhóm</th>
-              <th style="width:170px;">Người gửi</th>
-              <th style="width:165px;">Tag / Trạng thái</th>
-              <th>Nội dung mới thêm vào</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${list.map(it => `
+        <div class="table-wrap">
+          <table>
+            <thead>
               <tr>
-                <td>${esc(it.time)}</td>
-                <td><b>${esc(it.groupLabel)}</b></td>
-                <td>${esc(it.sender)}</td>
-                <td>
-                  ${it.isPersonal ? '<div class="badge-personal">Tag Cá Nhân (Tripm)</div>' : ''}
-                  ${it.isAll ? '<div class="badge-all" style="margin-top:4px;">Tag @all / Mọi người</div>' : ''}
-                  ${(!it.isPersonal && !it.isAll) ? '<span style="color:var(--muted);font-size:11.5px;">Tin mới add vào Master</span>' : ''}
-                  ${(it.matchedKeywords && it.matchedKeywords.length) ? '<div style="font-size:11px;color:var(--muted);margin-top:4px;">Khớp: ' + esc(it.matchedKeywords.join(", ")) + '</div>' : ''}
-                </td>
-                <td><div class="msg-body">${esc(it.content)}</div></td>
+                <th style="width:148px;">Thời gian</th>
+                <th style="width:165px;">Nhóm</th>
+                <th style="width:175px;">Người gửi</th>
+                <th style="width:175px;">Phân loại Tag</th>
+                <th>Nội dung mới</th>
               </tr>
-            `).join("")}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              ${list.map(it => {
+                const badges = [];
+                if (it.isPersonal) badges.push('<span class="badge badge-personal">Tag cá nhân</span>');
+                if (it.isAll) badges.push('<span class="badge badge-all">Tag @all</span>');
+                if (!badges.length) badges.push('<span class="badge badge-new">Tin mới</span>');
+
+                const matchedHtml = (it.matchedKeywords && it.matchedKeywords.length)
+                  ? '<div class="matched-list">Khớp: ' + esc(it.matchedKeywords.join(", ")) + '</div>'
+                  : "";
+
+                return `
+                  <tr>
+                    <td>${esc(it.time)}</td>
+                    <td><strong>${esc(it.groupLabel)}</strong></td>
+                    <td>${esc(it.sender)}</td>
+                    <td>
+                      <div style="display:flex;flex-wrap:wrap;gap:4px;">${badges.join("")}</div>
+                      ${matchedHtml}
+                    </td>
+                    <td><div class="msg-content">${esc(it.content)}</div></td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
       `;
     }
 
     window.addEventListener("DOMContentLoaded", () => {
+      renderGroupsGrid();
       const saved = loadSavedUrl();
       if (saved) {
         apiInput.value = saved;
+        configPanel.classList.add("collapsed");
         scanDrive();
       }
     });
