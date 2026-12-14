@@ -173,8 +173,8 @@
   <div class="container">
     <div class="header">
       <div>
-        <h1>Báo Cáo Tin Mới Teams (Đối Chiếu File Mới Nhất vs File Cũ)</h1>
-        <small id="scanMeta">Tự động quét mỗi khi mở trang • Lọc tag: Pham Minh Tri, tripm, tripm@vnvc.vn &amp; @all</small>
+        <h1>Báo Cáo Tin Mới Teams (File Tổng Hợp Tích Lũy)</h1>
+        <small id="scanMeta">Tự động đối chiếu file mới nhất với file tổng hợp • Lọc tag: Pham Minh Tri, tripm, tripm@vnvc.vn &amp; @all</small>
       </div>
       <div style="display:flex;gap:8px;">
         <button id="refreshBtn" class="btn" type="button">Quét lại ngay</button>
@@ -194,9 +194,10 @@
 
     <div class="tabs">
       <div class="tab-group">
-        <button class="tab active" data-filter="ALL" type="button">Tất cả tin mới lọc được (<span id="cntAll">0</span>)</button>
+        <button class="tab active" data-filter="MATCHED" type="button">Tin tag mục tiêu (<span id="cntMatched">0</span>)</button>
         <button class="tab" data-filter="PERSONAL" type="button">Tag cá nhân: Tripm (<span id="cntPersonal">0</span>)</button>
         <button class="tab" data-filter="TAG_ALL" type="button">Tag @all / @mọi người (<span id="cntTagAll">0</span>)</button>
+        <button class="tab" data-filter="ALL_NEW" type="button">Tất cả tin mới thêm vào (<span id="cntAllNew">0</span>)</button>
       </div>
       <input id="searchBox" type="text" placeholder="Tìm nhanh trong nội dung..." style="padding:7px 10px;border:1px solid var(--border);border-radius:6px;min-width:240px;" />
     </div>
@@ -215,7 +216,7 @@
     const reportArea = document.getElementById("reportArea");
     const searchBox = document.getElementById("searchBox");
 
-    let state = { items: [], filter: "ALL", search: "" };
+    let state = { matched: [], allNew: [], filter: "MATCHED", search: "" };
 
     function esc(s) {
       return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
@@ -264,7 +265,7 @@
         return;
       }
 
-      statusText.textContent = "Đang đối chiếu file mới nhất với các file cũ...";
+      statusText.textContent = "Đang đối chiếu file mới nhất với file tổng hợp...";
       reportArea.innerHTML = '<div class="empty">Đang quét 3 nhóm trên Google Drive...</div>';
 
       try {
@@ -272,22 +273,25 @@
         const data = await res.json();
         if (data.status !== "success") throw new Error(data.message || "Lỗi Apps Script");
 
-        scanMeta.textContent = "Quét lúc: " + data.scannedAt + " • Chỉ hiển thị phần MỚI THÊM SO VỚI FILE CŨ";
-        statusText.textContent = "Hoàn tất (" + (data.items || []).length + " tin phù hợp).";
+        scanMeta.textContent = "Quét lúc: " + data.scannedAt + " • Đồng bộ qua file tổng hợp trên Drive";
+        statusText.textContent = "Hoàn tất (" + (data.items || []).length + " tin tag mục tiêu / " + (data.allNewItems || []).length + " tin mới).";
 
         filesGrid.innerHTML = (data.files || []).map(f => `
           <div class="file-card">
             <strong>${esc(f.groupLabel)}</strong>
             <div>File mới nhất: <b>${esc(f.latestFile)}</b></div>
-            <div>Đối chiếu với: ${esc(f.olderFile)}</div>
-            <div>Tổng dòng: ${f.totalInLatest} • <b>Mới thêm: +${f.newRowsAdded} dòng</b></div>
+            <div>File tổng hợp: <b>${esc(f.masterFile)}</b> (${esc(f.mode)})</div>
+            <div>Tổng dòng tổng hợp: ${f.totalInMaster} • <b>Mới add thêm: +${f.newRowsAdded} dòng</b></div>
           </div>
         `).join("");
 
-        state.items = data.items || [];
-        document.getElementById("cntAll").textContent = state.items.length;
-        document.getElementById("cntPersonal").textContent = state.items.filter(x => x.isPersonal).length;
-        document.getElementById("cntTagAll").textContent = state.items.filter(x => x.isAll).length;
+        state.matched = data.items || [];
+        state.allNew = data.allNewItems || [];
+
+        document.getElementById("cntMatched").textContent = state.matched.length;
+        document.getElementById("cntPersonal").textContent = state.matched.filter(x => x.isPersonal).length;
+        document.getElementById("cntTagAll").textContent = state.matched.filter(x => x.isAll).length;
+        document.getElementById("cntAllNew").textContent = state.allNew.length;
         renderTable();
       } catch (err) {
         statusText.textContent = "Lỗi: " + err.message;
@@ -296,9 +300,12 @@
     }
 
     function renderTable() {
-      const list = state.items.filter(it => {
-        if (state.filter === "PERSONAL" && !it.isPersonal) return false;
-        if (state.filter === "TAG_ALL" && !it.isAll) return false;
+      let baseList = state.matched;
+      if (state.filter === "PERSONAL") baseList = state.matched.filter(x => x.isPersonal);
+      else if (state.filter === "TAG_ALL") baseList = state.matched.filter(x => x.isAll);
+      else if (state.filter === "ALL_NEW") baseList = state.allNew;
+
+      const list = baseList.filter(it => {
         if (state.search) {
           const hay = (it.groupLabel + " " + it.sender + " " + it.content).toLowerCase();
           if (!hay.includes(state.search)) return false;
@@ -307,7 +314,7 @@
       });
 
       if (!list.length) {
-        reportArea.innerHTML = '<div class="empty">Sáng nay chưa có tin nhắn mới nào thuộc diện tag @all hoặc tag Pham Minh Tri / tripm.</div>';
+        reportArea.innerHTML = '<div class="empty">Không có bản ghi nào trong tab này ở đợt cập nhật hiện tại.</div>';
         return;
       }
 
@@ -318,8 +325,8 @@
               <th style="width:140px;">Thời gian</th>
               <th style="width:145px;">Nhóm</th>
               <th style="width:170px;">Người gửi</th>
-              <th style="width:155px;">Loại Tag</th>
-              <th>Nội dung mới cập nhật</th>
+              <th style="width:165px;">Tag / Trạng thái</th>
+              <th>Nội dung mới thêm vào</th>
             </tr>
           </thead>
           <tbody>
@@ -331,7 +338,8 @@
                 <td>
                   ${it.isPersonal ? '<div class="badge-personal">Tag Cá Nhân (Tripm)</div>' : ''}
                   ${it.isAll ? '<div class="badge-all" style="margin-top:4px;">Tag @all / Mọi người</div>' : ''}
-                  <div style="font-size:11px;color:var(--muted);margin-top:4px;">Khớp: ${esc((it.matchedKeywords || []).join(", "))}</div>
+                  ${(!it.isPersonal && !it.isAll) ? '<span style="color:var(--muted);font-size:11.5px;">Tin mới add vào Master</span>' : ''}
+                  ${(it.matchedKeywords && it.matchedKeywords.length) ? '<div style="font-size:11px;color:var(--muted);margin-top:4px;">Khớp: ' + esc(it.matchedKeywords.join(", ")) + '</div>' : ''}
                 </td>
                 <td><div class="msg-body">${esc(it.content)}</div></td>
               </tr>
@@ -341,7 +349,6 @@
       `;
     }
 
-    // Tự động chạy ngay mỗi sáng khi mở trang
     window.addEventListener("DOMContentLoaded", () => {
       const saved = loadSavedUrl();
       if (saved) {
