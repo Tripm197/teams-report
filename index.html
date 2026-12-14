@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Teams Digest — Tổng Hợp Trực Quan &amp; Gemini</title>
+  <title>Teams Digest — Tin Quan Trọng &amp; Đề Cập Tôi</title>
   <style>
     :root {
       --bg: #f4f7fb;
@@ -34,7 +34,7 @@
     }
 
     .page {
-      max-width: 1380px;
+      max-width: 1320px;
       margin: 0 auto;
       padding: 20px 24px 40px;
       display: flex;
@@ -97,13 +97,12 @@
     }
     .config-card.collapsed .config-grid { display: none; }
     .config-top { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--muted); gap: 8px; flex-wrap: wrap; }
-    .config-grid { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: center; }
-    .config-grid input, .config-grid select {
+    .config-grid { display: grid; grid-template-columns: 1.4fr 0.7fr 1fr auto; gap: 10px; align-items: center; }
+    .config-grid input {
       width: 100%; padding: 8px 11px; border: 1px solid var(--border);
       border-radius: 8px; font-size: 13px; background: var(--soft);
     }
 
-    /* AI Executive Digest Banner */
     .ai-digest {
       background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
       border: 1px solid #bfdbfe;
@@ -122,15 +121,14 @@
     }
     .ai-points { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; }
 
-    /* KPI + Group Cards */
     .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(170px, 1fr)); gap: 12px; }
     .kpi {
       background: var(--surface); border: 1px solid var(--border);
       border-left: 4px solid var(--blue); border-radius: var(--radius);
       padding: 13px 16px; box-shadow: var(--shadow);
     }
+    .kpi.red { border-left-color: var(--red); }
     .kpi.amber { border-left-color: var(--amber); }
-    .kpi.cyan { border-left-color: var(--cyan); }
     .kpi.green { border-left-color: var(--green); }
     .kpi small { color: var(--muted); font-size: 12px; font-weight: 600; }
     .kpi strong { display: block; font-size: 22px; margin-top: 3px; }
@@ -146,7 +144,6 @@
     .g-badge { background: #dcfce7; color: #166534; font-size: 11px; padding: 2px 7px; border-radius: 999px; }
     .g-sub { font-size: 11.5px; color: var(--muted); margin-top: 4px; word-break: break-word; }
 
-    /* Controls & Visual Cards */
     .toolbar {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 12px 16px; box-shadow: var(--shadow);
@@ -163,24 +160,24 @@
     .cards-list { display: flex; flex-direction: column; gap: 12px; }
     .msg-card {
       background: var(--surface); border: 1px solid var(--border);
-      border-left: 4px solid var(--cyan); border-radius: var(--radius);
+      border-left: 4px solid var(--amber); border-radius: var(--radius);
       padding: 15px 18px; box-shadow: var(--shadow);
       display: flex; flex-direction: column; gap: 8px;
     }
     .msg-card.is-personal { border-left-color: var(--red); background: #fffdfd; }
-    .msg-card.is-all { border-left-color: var(--blue); }
 
     .msg-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
     .msg-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
     .tag-p { background: #fef2f2; color: var(--red); border: 1px solid #fecaca; }
-    .tag-a { background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; }
+    .tag-imp { background: #fffbeb; color: var(--amber); border: 1px solid #fde68a; }
     .tag-g { background: #f1f5f9; color: #334155; }
     .tag-ai { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
 
-    .msg-summary { font-size: 14px; font-weight: 600; color: var(--text); }
+    .msg-headline { font-size: 14.5px; font-weight: 700; color: var(--text); }
+    .msg-action { font-size: 13px; color: #047857; font-weight: 600; }
     .msg-raw {
-      font-size: 12.5px; color: #475569; background: var(--soft);
+      font-size: 12.5px; color: #334155; background: var(--soft);
       border: 1px solid #eef2f6; border-radius: 8px; padding: 10px 12px;
       white-space: pre-line; word-break: break-word;
     }
@@ -206,26 +203,27 @@
       <div class="hero-left">
         <div class="logo">TD</div>
         <div>
-          <h1>Teams Digest — Báo Cáo &amp; Tổng Hợp Gemini</h1>
-          <p id="scanMeta">Đối chiếu file xuất mới nhất với file Master • Lọc Pham Minh Tri, tripm, tripm@vnvc.vn &amp; @all</p>
+          <h1>Teams Digest — Tin Quan Trọng &amp; Đề Cập Tôi</h1>
+          <p id="scanMeta">Chỉ lọc hiển thị tin quan trọng hoặc đề cập trực tiếp tới Tripm • Lịch quét 08:00 • 12:00 • 17:00 • 24:00</p>
         </div>
       </div>
       <div class="hero-actions">
-        <button id="toggleCfgBtn" class="btn" type="button">Cấu hình</button>
+        <button id="toggleCfgBtn" class="btn" type="button">Cấu hình &amp; PIN</button>
         <button id="scanBtn" class="btn btn-primary" type="button">Quét tin mới</button>
-        <button id="aiSynthBtn" class="btn btn-ai" type="button">Tổng hợp bằng Gemini</button>
+        <button id="aiSynthBtn" class="btn btn-ai" type="button">Tổng hợp ý chính (AI)</button>
         <button id="printBtn" class="btn btn-ok" type="button">Xuất / In PDF</button>
       </div>
     </header>
 
     <section id="cfgCard" class="config-card">
       <div class="config-top">
-        <span><strong>Kết nối</strong> — Dán URL Apps Script (<code>/exec</code>) và Gemini API Key (tùy chọn để tóm tắt thẻ trực quan)</span>
+        <span><strong>Bảo mật &amp; Kết nối</strong> — Nhập URL Web App Apps Script (<code>/exec</code>), Mã PIN truy cập và Gemini API Key</span>
         <span id="statusTxt">Sẵn sàng</span>
       </div>
       <div class="config-grid">
         <input id="ggUrlInput" type="text" placeholder="URL Web App Apps Script (.../exec)" />
-        <input id="gemKeyInput" type="password" placeholder="Gemini API Key (tùy chọn, có cache)" />
+        <input id="pinInput" type="password" placeholder="Mã PIN bảo mật (SECRET_TOKEN)" />
+        <input id="gemKeyInput" type="password" placeholder="Gemini API Key (tùy chọn)" />
         <div style="display:flex;gap:6px;">
           <button id="saveCfgBtn" class="btn btn-primary" type="button">Lưu</button>
           <button id="clearCfgBtn" class="btn btn-del" type="button">Xóa</button>
@@ -236,8 +234,8 @@
     <section id="aiDigestBox" class="ai-digest">
       <div class="ai-digest-head">
         <div style="display:flex;align-items:center;gap:8px;">
-          <strong>Bản Tóm Tắt Nhanh Từ Gemini</strong>
-          <span class="ai-pill">Trực quan hóa điểm chính</span>
+          <strong>Tổng Quan Ý Chính Hôm Nay</strong>
+          <span class="ai-pill">Gemini tóm tắt top 12 tin ưu tiên</span>
         </div>
         <button id="hideDigestBtn" class="btn" type="button" style="padding:4px 10px;font-size:12px;">Thu gọn</button>
       </div>
@@ -245,22 +243,22 @@
     </section>
 
     <section class="kpi-grid">
-      <div class="kpi"><small>Tin khớp Tag mục tiêu</small><strong id="kMatched">0</strong></div>
-      <div class="kpi amber"><small>Tag cá nhân (Tripm)</small><strong id="kPersonal">0</strong></div>
-      <div class="kpi cyan"><small>Tag @all / Mọi người</small><strong id="kAll">0</strong></div>
-      <div class="kpi green"><small>Tổng tin mới thêm Master</small><strong id="kNew">0</strong></div>
+      <div class="kpi"><small>Quan trọng &amp; Đề cập tôi</small><strong id="kPriority">0</strong></div>
+      <div class="kpi red"><small>Đề cập trực tiếp Tripm</small><strong id="kPersonal">0</strong></div>
+      <div class="kpi amber"><small>Tin quan trọng / @Everyone</small><strong id="kImportant">0</strong></div>
+      <div class="kpi green"><small>Tổng tin ghi nhận hôm nay</small><strong id="kToday">0</strong></div>
     </section>
 
     <section id="groupsGrid" class="groups-grid"></section>
 
     <section class="toolbar">
       <div class="tabs">
-        <button class="tab active" data-tab="MATCHED" type="button">Tin khớp tag (<span id="tMatched">0</span>)</button>
-        <button class="tab" data-tab="PERSONAL" type="button">Tag Tripm (<span id="tPersonal">0</span>)</button>
-        <button class="tab" data-tab="TAG_ALL" type="button">Tag @all (<span id="tAll">0</span>)</button>
-        <button class="tab" data-tab="ALL_NEW" type="button">Tất cả tin mới (<span id="tNew">0</span>)</button>
+        <button class="tab active" data-tab="PRIORITY" type="button">Quan trọng &amp; Đề cập tôi (<span id="tPriority">0</span>)</button>
+        <button class="tab" data-tab="PERSONAL" type="button">Đề cập tôi — Tripm (<span id="tPersonal">0</span>)</button>
+        <button class="tab" data-tab="IMPORTANT" type="button">Tin quan trọng (<span id="tImportant">0</span>)</button>
+        <button class="tab" data-tab="ALL_TODAY" type="button">Tất cả tin hôm nay (<span id="tToday">0</span>)</button>
       </div>
-      <input id="searchInput" class="search" type="text" placeholder="Tìm nhanh người gửi, nhóm, nội dung..." />
+      <input id="searchInput" class="search" type="text" placeholder="Tìm nhanh người gửi, từ khóa, nội dung..." />
     </section>
 
     <section id="cardsContainer" class="cards-list">
@@ -270,11 +268,13 @@
 
   <script>
     const K_GG = "tripm_teams_diff_api_v1";
+    const K_PIN = "tripm_teams_pin_v1";
     const K_GEM = "tripm_teams_gem_key_v1";
-    const K_CACHE = "tripm_teams_gem_cards_v1";
+    const K_CACHE = "tripm_teams_gem_cards_v3";
     const GEMINI_MODEL = "gemini-3.8-flash";
 
     const ggUrlInput = document.getElementById("ggUrlInput");
+    const pinInput = document.getElementById("pinInput");
     const gemKeyInput = document.getElementById("gemKeyInput");
     const cfgCard = document.getElementById("cfgCard");
     const statusTxt = document.getElementById("statusTxt");
@@ -285,7 +285,7 @@
     const aiDigestBox = document.getElementById("aiDigestBox");
     const aiDigestPoints = document.getElementById("aiDigestPoints");
 
-    let state = { files: [], matched: [], allNew: [], group: "ALL", tab: "MATCHED", q: "" };
+    let state = { files: [], priority: [], allToday: [], group: "ALL", tab: "PRIORITY", q: "" };
     let gemCache = {};
     try { gemCache = JSON.parse(localStorage.getItem(K_CACHE) || "{}"); } catch (_) {}
 
@@ -295,6 +295,13 @@
 
     function esc(s) {
       return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function buildKeyPointFallback(content) {
+      const clean = String(content || "").replace(/\s+/g, " ").trim();
+      if (!clean) return "Không có nội dung văn bản";
+      const firstSentence = clean.split(/[.!?\n]/)[0].trim();
+      return (firstSentence || clean).slice(0, 120) + (clean.length > 120 ? "..." : "");
     }
 
     function hashItem(it) {
@@ -307,33 +314,27 @@
       return "m_" + (h >>> 0).toString(16);
     }
 
-    function getPref(k) {
-      try { return localStorage.getItem(k) || ""; } catch (_) { return ""; }
-    }
-    function setPref(k, v) {
-      try { localStorage.setItem(k, v); } catch (_) {}
-    }
-    function delPref(k) {
-      try { localStorage.removeItem(k); } catch (_) {}
-    }
+    function getPref(k) { try { return localStorage.getItem(k) || ""; } catch (_) { return ""; } }
+    function setPref(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
+    function delPref(k) { try { localStorage.removeItem(k); } catch (_) {} }
 
     document.getElementById("toggleCfgBtn").onclick = () => cfgCard.classList.toggle("collapsed");
     document.getElementById("hideDigestBtn").onclick = () => aiDigestBox.classList.remove("visible");
 
     document.getElementById("saveCfgBtn").onclick = () => {
       const u = ggUrlInput.value.trim();
+      const p = pinInput.value.trim();
       const k = gemKeyInput.value.trim();
       if (u) setPref(K_GG, u);
+      if (p) setPref(K_PIN, p);
       if (k) setPref(K_GEM, k);
       statusTxt.textContent = "Đã lưu cấu hình.";
       if (u) scanDrive();
     };
 
     document.getElementById("clearCfgBtn").onclick = () => {
-      ggUrlInput.value = "";
-      gemKeyInput.value = "";
-      delPref(K_GG);
-      delPref(K_GEM);
+      ggUrlInput.value = ""; pinInput.value = ""; gemKeyInput.value = "";
+      delPref(K_GG); delPref(K_PIN); delPref(K_GEM);
       statusTxt.textContent = "Đã xóa cấu hình.";
     };
 
@@ -347,23 +348,24 @@
         document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         state.tab = btn.getAttribute("data-tab");
+        if (state.tab === "PERSONAL" || state.tab === "IMPORTANT") {
+          state.group = "ALL";
+          renderGroups();
+        }
         renderCards();
       };
     });
 
     function renderGroups() {
       const list = state.files || [];
-      if (!list.length) {
-        groupsGrid.innerHTML = "";
-        return;
-      }
+      if (!list.length) { groupsGrid.innerHTML = ""; return; }
       groupsGrid.innerHTML = list.map(f => {
         const active = state.group === f.groupKey ? "active" : "";
         return `
           <div class="g-card ${active}" data-g="${esc(f.groupKey)}">
             <div class="g-title">
               <span>${esc(f.groupLabel)}</span>
-              <span class="g-badge">+${esc(f.newRowsAdded)} mới</span>
+              <span class="g-badge">${esc(f.todayCount)} tin hôm nay</span>
             </div>
             <div class="g-sub">Mới: <b>${esc(f.latestFile)}</b></div>
             <div class="g-sub">Master: ${esc(f.totalInMaster)} dòng</div>
@@ -382,63 +384,68 @@
     }
 
     function updateStats() {
-      const m = state.matched.length;
-      const p = state.matched.filter(x => x.isPersonal).length;
-      const a = state.matched.filter(x => x.isAll).length;
-      const n = state.allNew.length;
+      const pr = state.priority.length;
+      const pe = state.priority.filter(x => x.isPersonal).length;
+      const im = state.priority.filter(x => x.isImportant).length;
+      const td = state.allToday.length;
 
-      document.getElementById("kMatched").textContent = m;
-      document.getElementById("kPersonal").textContent = p;
-      document.getElementById("kAll").textContent = a;
-      document.getElementById("kNew").textContent = n;
+      document.getElementById("kPriority").textContent = pr;
+      document.getElementById("kPersonal").textContent = pe;
+      document.getElementById("kImportant").textContent = im;
+      document.getElementById("kToday").textContent = td;
 
-      document.getElementById("tMatched").textContent = m;
-      document.getElementById("tPersonal").textContent = p;
-      document.getElementById("tAll").textContent = a;
-      document.getElementById("tNew").textContent = n;
+      document.getElementById("tPriority").textContent = pr;
+      document.getElementById("tPersonal").textContent = pe;
+      document.getElementById("tImportant").textContent = im;
+      document.getElementById("tToday").textContent = td;
     }
 
     async function scanDrive() {
-      const url = ggUrlInput.value.trim() || getPref(K_GG);
-      if (!url) {
+      const rawUrl = ggUrlInput.value.trim() || getPref(K_GG);
+      const pin = pinInput.value.trim() || getPref(K_PIN);
+
+      if (!rawUrl || !pin) {
         cfgCard.classList.remove("collapsed");
-        cardsContainer.innerHTML = '<div class="empty">Hãy nhập URL Web App Google Apps Script và bấm <b>Lưu</b>.</div>';
+        statusTxt.textContent = "Cần nhập đủ URL Apps Script và Mã PIN.";
+        cardsContainer.innerHTML = '<div class="empty">Hãy nhập URL Web App Apps Script và <b>Mã PIN bảo mật</b>, sau đó bấm <b>Lưu</b>.</div>';
         return;
       }
 
-      statusTxt.textContent = "Đang quét & đối chiếu file Master...";
-      cardsContainer.innerHTML = '<div class="empty">Đang tải dữ liệu từ Google Drive...</div>';
+      const sep = rawUrl.indexOf("?") === -1 ? "?" : "&";
+      const fullUrl = rawUrl + sep + "token=" + encodeURIComponent(pin);
+
+      statusTxt.textContent = "Đang trích xuất nhanh từ Drive...";
+      cardsContainer.innerHTML = '<div class="empty">Đang quét tin quan trọng &amp; đề cập tới bạn...</div>';
 
       try {
-        const res = await fetch(url, { cache: "no-store" });
+        const res = await fetch(fullUrl, { cache: "no-store" });
         const data = await res.json();
-        if (data.status !== "success") throw new Error(data.message || "Lỗi Apps Script");
+        if (data.status !== "success") {
+          if (data.code === "UNAUTHORIZED") cfgCard.classList.remove("collapsed");
+          throw new Error(data.message || "Lỗi Apps Script");
+        }
 
-        scanMeta.textContent = "Quét lúc: " + data.scannedAt + " • Đối chiếu file mới nhất với file Master trên Drive";
-        statusTxt.textContent = "Hoàn tất (" + (data.items || []).length + " tin tag / " + (data.allNewItems || []).length + " tin mới).";
+        scanMeta.textContent = "Quét lúc: " + data.scannedAt + " • Chỉ hiển thị tin quan trọng hoặc đề cập tới Tripm";
+        statusTxt.textContent = "Hoàn tất (" + (data.items || []).length + " tin ưu tiên / " + (data.allNewItems || []).length + " tin hôm nay).";
 
         state.files = data.files || [];
-        state.matched = data.items || [];
-        state.allNew = data.allNewItems || [];
+        state.priority = data.items || [];
+        state.allToday = data.allNewItems || [];
 
         renderGroups();
         updateStats();
         renderCards();
       } catch (err) {
-        statusTxt.textContent = "Lỗi kết nối";
-        cardsContainer.innerHTML = '<div class="empty" style="color:#dc2626;">Lỗi: ' + esc(err.message) + '</div>';
+        statusTxt.textContent = "Lỗi: " + err.message;
+        cardsContainer.innerHTML = '<div class="empty" style="color:#dc2626;">' + esc(err.message) + '</div>';
       }
     }
 
     function parseLooseJson(raw) {
       const clean = String(raw || "").replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/```$/i, "").trim();
-      try {
-        return JSON.parse(clean);
-      } catch (_) {
-        const matchObj = clean.match(/\{[\s\S]*\}/);
-        if (matchObj) {
-          try { return JSON.parse(matchObj[0]); } catch (_) {}
-        }
+      try { return JSON.parse(clean); } catch (_) {
+        const m = clean.match(/\{[\s\S]*\}/);
+        if (m) { try { return JSON.parse(m[0]); } catch (_) {} }
         return null;
       }
     }
@@ -456,30 +463,31 @@
       }
       setPref(K_GEM, key);
 
-      const candidates = (state.matched.length ? state.matched : state.allNew).slice(0, 10);
+      // Ưu tiên gửi top 12 tin quan trọng / đề cập tôi
+      const candidates = (state.priority.length ? state.priority : getFilteredList()).slice(0, 12);
       if (!candidates.length) {
-        statusTxt.textContent = "Chưa có tin mới nào để tổng hợp.";
+        statusTxt.textContent = "Không có tin quan trọng nào để tóm tắt.";
         return;
       }
 
       const btn = document.getElementById("aiSynthBtn");
       btn.disabled = true;
-      statusTxt.textContent = "Gemini đang tổng hợp trực quan...";
+      statusTxt.textContent = "Gemini đang tóm tắt top " + candidates.length + " tin ưu tiên...";
 
       try {
-        const payloadItems = candidates.map((it, idx) => ({
-          idx: idx,
+        const payload = candidates.map(it => ({
           id: hashItem(it),
           group: it.groupLabel,
           sender: it.sender,
           time: it.time,
+          personal: !!it.isPersonal,
           text: String(it.content || "").replace(/\s+/g, " ").slice(0, 260)
         }));
 
         const prompt =
-          "Hãy tóm tắt ngắn gọn tiếng Việt cho báo cáo buổi sáng. Trả về đúng 1 JSON object (không markdown) theo mẫu:\n" +
-          '{"highlights":["ý chính 1","ý chính 2"],"cards":[{"id":"...","headline":"tiêu đề ngắn 8-12 từ","action":"việc cần làm / lưu ý ngắn"}]}\n' +
-          "Dữ liệu:\n" + JSON.stringify(payloadItems);
+          "Tóm tắt ngắn gọn ý chính tiếng Việt cho Tripm (IT VNVC). Ưu tiên nêu rõ việc cần Tripm xử lý hoặc thông báo quan trọng. Trả về đúng 1 JSON object (không markdown):\n" +
+          '{"highlights":["ý chính 1","ý chính 2"],"cards":[{"id":"...","headline":"ý chính ngắn gọn 8-14 từ","action":"việc cần làm / lưu ý ngắn"}]}\n' +
+          "Dữ liệu:\n" + JSON.stringify(payload);
 
         const ep = "[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/)" + encodeURIComponent(GEMINI_MODEL) + ":generateContent?key=" + encodeURIComponent(key);
         const res = await fetch(ep, {
@@ -487,7 +495,7 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: { temperature: 0.2, maxOutputTokens: 1200 }
+            generationConfig: { temperature: 0.2, maxOutputTokens: 1400 }
           })
         });
 
@@ -515,7 +523,7 @@
         }
 
         renderCards();
-        statusTxt.textContent = "Đã tổng hợp xong bằng Gemini (" + GEMINI_MODEL + ").";
+        statusTxt.textContent = "Đã tóm tắt xong top " + candidates.length + " tin ưu tiên.";
       } catch (err) {
         statusTxt.textContent = "Gemini báo lỗi: " + err.message;
       } finally {
@@ -524,15 +532,15 @@
     }
 
     function getFilteredList() {
-      let base = state.matched;
-      if (state.tab === "PERSONAL") base = state.matched.filter(x => x.isPersonal);
-      else if (state.tab === "TAG_ALL") base = state.matched.filter(x => x.isAll);
-      else if (state.tab === "ALL_NEW") base = state.allNew;
+      let base = state.priority;
+      if (state.tab === "PERSONAL") base = state.priority.filter(x => x.isPersonal);
+      else if (state.tab === "IMPORTANT") base = state.priority.filter(x => x.isImportant);
+      else if (state.tab === "ALL_TODAY") base = state.allToday;
 
       return base.filter(it => {
         if (state.group !== "ALL" && it.groupKey !== state.group) return false;
         if (state.q) {
-          const hay = (it.groupLabel + " " + it.sender + " " + it.content).toLowerCase();
+          const hay = (it.groupLabel + " " + it.sender + " " + it.content + " " + (it.matchedKeywords || []).join(" ")).toLowerCase();
           if (!hay.includes(state.q)) return false;
         }
         return true;
@@ -542,7 +550,7 @@
     function renderCards() {
       const list = getFilteredList();
       if (!list.length) {
-        cardsContainer.innerHTML = '<div class="empty">Không có tin nhắn nào khớp với bộ lọc hiện tại.</div>';
+        cardsContainer.innerHTML = '<div class="empty">Không có tin quan trọng hoặc đề cập tới bạn trong mục này.</div>';
         return;
       }
 
@@ -551,28 +559,29 @@
         const ai = gemCache[id];
         const cls = ["msg-card"];
         if (it.isPersonal) cls.push("is-personal");
-        else if (it.isAll) cls.push("is-all");
 
         const badges = ['<span class="tag tag-g">' + esc(it.groupLabel) + '</span>'];
-        if (it.isPersonal) badges.push('<span class="tag tag-p">Tag Tripm</span>');
-        if (it.isAll) badges.push('<span class="tag tag-a">Tag @all</span>');
+        if (it.isPersonal) badges.push('<span class="tag tag-p">Đề cập tôi (Tripm)</span>');
+        if (it.isImportant) badges.push('<span class="tag tag-imp">Tin quan trọng</span>');
         if (ai) badges.push('<span class="tag tag-ai">Đã tóm tắt AI</span>');
 
-        const firstLine = String(it.content || "").split(/\r?\n/).find(Boolean) || "";
-        const headline = (ai && ai.headline) ? ai.headline : firstLine.slice(0, 120);
+        const headline = (ai && ai.headline) ? ai.headline : buildKeyPointFallback(it.content);
         const actionHtml = (ai && ai.action)
-          ? '<div style="font-size:12.5px;color:#047857;font-weight:600;">• Lưu ý / Hành động: ' + esc(ai.action) + '</div>'
+          ? '<div class="msg-action">→ Việc cần làm / Lưu ý: ' + esc(ai.action) + '</div>'
+          : "";
+        const kwText = (it.matchedKeywords && it.matchedKeywords.length)
+          ? '<span style="font-size:11.5px;color:var(--muted);">Khớp: <b>' + esc(it.matchedKeywords.join(", ")) + '</b></span>'
           : "";
 
         return `
           <article class="${cls.join(" ")}">
             <div class="msg-top">
-              <div class="msg-tags">${badges.join("")} <b>${esc(it.sender)}</b></div>
+              <div class="msg-tags">${badges.join("")} <b>${esc(it.sender)}</b> ${kwText}</div>
               <span style="font-size:12px;color:var(--muted);">${esc(it.time)}</span>
             </div>
-            <div class="msg-summary">${esc(headline)}</div>
+            <div class="msg-headline">${esc(headline)}</div>
             ${actionHtml}
-            <details ${!ai ? "open" : ""}>
+            <details>
               <summary>Xem nội dung chi tiết</summary>
               <div class="msg-raw">${esc(it.content)}</div>
             </details>
@@ -583,14 +592,14 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       const savedUrl = getPref(K_GG);
+      const savedPin = getPref(K_PIN);
       const savedKey = getPref(K_GEM);
-      if (savedUrl) {
-        ggUrlInput.value = savedUrl;
-        cfgCard.classList.add("collapsed");
-      }
+      if (savedUrl) ggUrlInput.value = savedUrl;
+      if (savedPin) pinInput.value = savedPin;
       if (savedKey) gemKeyInput.value = savedKey;
+      if (savedUrl && savedPin) cfgCard.classList.add("collapsed");
       renderGroups();
-      if (savedUrl) scanDrive();
+      if (savedUrl && savedPin) scanDrive();
     });
   </script>
 </body>
